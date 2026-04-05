@@ -1,0 +1,277 @@
+/* World-Class Portfolio Global Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --surface: #111111;
+  --card: #161616;
+  --accent: #FF4D00;
+  --border: #222222;
+  --muted: #666666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+  color: white;
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+
+/* Grain Texture Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* Typography Utilities */
+.font-syne {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Custom Button Styles */
+.btn-primary {
+  @apply px-8 py-4 bg-accent text-white font-medium transition-all duration-300;
+}
+
+.btn-primary:hover {
+  @apply scale-105;
+  box-shadow: 0 10px 40px rgba(255, 77, 0, 0.3);
+}
+
+.btn-outline {
+  @apply px-8 py-4 border border-white text-white font-medium transition-all duration-300;
+}
+
+.btn-outline:hover {
+  @apply bg-white text-black;
+}
+
+/* Hover underline animation */
+.hover-underline {
+  position: relative;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* Active nav link style */
+.nav-link-active {
+  color: var(--accent);
+}
+
+/* Mobile menu animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-link {
+  animation: slideUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+/* Form input styles */
+.form-input {
+  @apply w-full bg-transparent border-b border-border py-4 text-white outline-none transition-all duration-300;
+}
+
+.form-input:focus {
+  @apply border-accent;
+}
+
+.form-label {
+  @apply absolute left-0 top-4 text-muted transition-all duration-300 pointer-events-none;
+}
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label {
+  @apply top-0 text-xs text-accent;
+}
+
+/* Project row hover */
+.project-row {
+  @apply relative transition-all duration-500;
+}
+
+.project-row::before {
+  content: '';
+  @apply absolute left-0 top-0 w-0 h-full bg-card transition-all duration-500;
+  z-index: -1;
+}
+
+.project-row:hover::before {
+  @apply w-full;
+}
+
+.project-row::after {
+  content: '';
+  @apply absolute left-0 bottom-0 w-0 h-0.5 bg-accent transition-all duration-500;
+}
+
+.project-row:hover::after {
+  @apply w-full;
+}
+
+/* Testimonial card */
+.testimonial-card {
+  @apply bg-card border border-border p-8 relative;
+}
+
+/* Skill tag */
+.skill-tag {
+  @apply px-4 py-2 bg-surface border border-border text-white text-sm transition-all duration-300;
+}
+
+.skill-tag:hover {
+  @apply border-accent;
+}
+
+/* Stats number */
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  @apply text-6xl font-bold text-accent;
+}
+
+/* Play button pulse */
+.play-pulse {
+  animation: playPulse 2s ease-in-out infinite;
+}
+
+@keyframes playPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(255, 77, 0, 0);
+  }
+}
+
+/* WhatsApp float */
+.whatsapp-float {
+  @apply fixed bottom-8 right-8 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center z-50 transition-all duration-300;
+}
+
+.whatsapp-float:hover {
+  @apply scale-110;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+}
+
+/* Lightbox */
+.lightbox {
+  @apply fixed inset-0 bg-black/95 z-[100] flex items-center justify-center opacity-0 invisible transition-all duration-300;
+}
+
+.lightbox.active {
+  @apply opacity-100 visible;
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  
+  .stat-number {
+    @apply text-4xl;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor hide on mobile */
+@media (max-width: 768px) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
